@@ -62,8 +62,12 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:latest
+    # MinIO deleted its own public images in September 2026; Chainguard still builds the server.
+    # Keep this digest the same as the one in MinioArtifactStoreContractTest.
+    image: cgr.dev/chainguard/minio@sha256:c993248207127cc1e7d551822093bfc1c23b11b23fa27dea9b97544de95571b7
     container_name: talos-minio
+    # Root, as in MinIO's own image, so talos_minio_data volumes created by it stay writable.
+    user: "0:0"
     restart: unless-stopped
     # Dev-only placeholder credentials, committed deliberately -- see the postgres/rabbitmq
     # comment above. Section 18 lists talos-minio as "optional, later" for production; here it's
@@ -80,7 +84,7 @@ services:
     volumes:
       - talos_minio_data:/data
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      test: ["CMD", "mc", "ready", "local"]
       interval: 5s
       timeout: 5s
       retries: 10

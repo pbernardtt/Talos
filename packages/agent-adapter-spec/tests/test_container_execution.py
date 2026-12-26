@@ -8,8 +8,10 @@ automatically when Docker isn't available (e.g. a constrained CI sandbox)."""
 
 from __future__ import annotations
 
+import asyncio
 import shutil
 import subprocess
+import time
 import uuid
 
 import pytest
@@ -224,5 +226,8 @@ async def test_containerized_run_is_hard_killed_at_timeout(workspaces_volume, pr
 
     assert result.success is False
     assert "Timed out" in (result.summary or "")
-    inspect = _docker("inspect", "talos-run-" + run_id, check=False)
-    assert inspect.returncode != 0, "container should have been removed (--rm) after being killed"
+    # The daemon removes a killed --rm container shortly after `docker kill` returns, not before.
+    deadline = time.monotonic() + 15
+    while _docker("inspect", "talos-run-" + run_id, check=False).returncode == 0:
+        assert time.monotonic() < deadline, "container should have been removed (--rm) after being killed"
+        await asyncio.sleep(0.2)

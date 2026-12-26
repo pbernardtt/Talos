@@ -21,7 +21,7 @@ requires = ["uv_build>=0.11.28,<0.12.0"]
 build-backend = "uv_build"
 
 [project.urls]
-Repository = "https://github.com/pbernard-tt/talos"
+Repository = "https://github.com/pbernardtt/Talos"
 
 [dependency-groups]
 dev = [

@@ -21,7 +21,7 @@ dependencies = [
 talos-telegram-adapter = "talos_telegram_adapter:main"
 
 [project.urls]
-Repository = "https://github.com/pbernard-tt/talos"
+Repository = "https://github.com/pbernardtt/Talos"
 
 [build-system]
 requires = ["uv_build>=0.11.28,<0.12.0"]

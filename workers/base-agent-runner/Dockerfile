@@ -16,7 +16,7 @@ FROM debian:bookworm-slim
 LABEL org.opencontainers.image.title="Talos Base Agent Runner" \
       org.opencontainers.image.vendor="Vulkan Technologies" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.source="https://github.com/pbernard-tt/talos"
+      org.opencontainers.image.source="https://github.com/pbernardtt/Talos"
 
 # Phase 12 Track A adapter CLIs -- keep in lockstep with min_cli_version in
 # packages/agent-adapter-spec/{opencode,codex_cli}.py.

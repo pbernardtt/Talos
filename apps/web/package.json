@@ -5,7 +5,7 @@
   "author": "Vulkan Technologies",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pbernard-tt/talos.git",
+    "url": "git+https://github.com/pbernardtt/Talos.git",
     "directory": "apps/web"
   },
   "scripts": {

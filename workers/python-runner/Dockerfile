@@ -7,7 +7,7 @@ FROM workers/base-agent-runner:latest
 LABEL org.opencontainers.image.title="Talos Python Runner" \
       org.opencontainers.image.vendor="Vulkan Technologies" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.source="https://github.com/pbernard-tt/talos"
+      org.opencontainers.image.source="https://github.com/pbernardtt/Talos"
 
 USER root
 COPY --from=ghcr.io/astral-sh/uv:0.11.28 /uv /uvx /usr/local/bin/

@@ -19,7 +19,7 @@ FROM eclipse-temurin:21-jre
 LABEL org.opencontainers.image.title="Talos API" \
       org.opencontainers.image.vendor="Vulkan Technologies" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.source="https://github.com/pbernard-tt/talos"
+      org.opencontainers.image.source="https://github.com/pbernardtt/Talos"
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --create-home talos \
